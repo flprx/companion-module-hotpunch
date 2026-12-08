@@ -85,6 +85,30 @@ function getFeedbacks(self) {
 			callback: () => !s().avail_break_me2,
 		},
 
+		// Maestro GO availability (HotPunch protocol level 3): nothing left to take,
+		// outside Maestro, or (lane GOs) the Maestro shows one column only.
+		next_unavailable: {
+			type: 'boolean',
+			name: 'Maestro GO unavailable (dim)',
+			defaultStyle: { bgcolor: C.SURFACE3, color: C.OFFLINE },
+			options: [],
+			callback: () => !s().avail_next,
+		},
+		next_me1_unavailable: {
+			type: 'boolean',
+			name: 'Maestro GO M/E 1 unavailable (dim)',
+			defaultStyle: { bgcolor: C.SURFACE3, color: C.OFFLINE },
+			options: [],
+			callback: () => !s().avail_next_me1,
+		},
+		next_me2_unavailable: {
+			type: 'boolean',
+			name: 'Maestro GO M/E 2 unavailable (dim)',
+			defaultStyle: { bgcolor: C.SURFACE3, color: C.OFFLINE },
+			options: [],
+			callback: () => !s().avail_next_me2,
+		},
+
 		sync_locked: {
 			type: 'boolean',
 			name: 'Sync (TC) locked',

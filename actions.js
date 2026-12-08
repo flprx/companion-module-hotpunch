@@ -51,6 +51,9 @@ function getActions(self) {
 
 		cue_next: { name: 'Cue: Next', ...cmd(IN.CueNext) },
 		cue_prev: { name: 'Cue: Previous', ...cmd(IN.CuePrev) },
+		// Maestro with two columns (HotPunch protocol level 3): GO of one M/E only
+		cue_next_me1: { name: 'Maestro: GO M/E 1', ...cmd(IN.CueNextMe1) },
+		cue_next_me2: { name: 'Maestro: GO M/E 2', ...cmd(IN.CueNextMe2) },
 
 		follow: { name: 'Follow playhead', ...settable(IN.Follow, 'follow') },
 	}

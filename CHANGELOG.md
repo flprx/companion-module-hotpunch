@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Maestro GO per M/E** (needs HotPunch protocol level 3, two-column Maestro): actions GO M/E 1 / GO M/E 2 (`/hotpunch/cue/next/me1`, `/hotpunch/cue/next/me2`), feedbacks "Maestro GO unavailable" / "GO M/E 1 unavailable" / "GO M/E 2 unavailable" (from `/hotpunch/state/avail/next`, `next_me1`, `next_me2`), presets GO M/E 1 / GO M/E 2 in the Maestro category. Older HotPunch ignores the two commands. OSC tables regenerated from HotPunch's schema.
+
 ## 1.3.0 - 2026-10-26
 
 Placeholder buttons for the switcher pages HotPunch's Companion mixer protocol presses, and the first packaged build.

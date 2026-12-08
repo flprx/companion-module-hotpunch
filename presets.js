@@ -51,6 +51,8 @@ function getPresets() {
 		stop: btn('Transport', 'Stop', 'STOP', 'stop'),
 		cue_next: btn('Transport', 'Next cue', 'CUE +', 'cue_next'),
 		cue_prev: btn('Transport', 'Previous cue', 'CUE -', 'cue_prev'),
+		go_me1: btn('Maestro', 'GO M/E 1', 'GO\\nM/E 1', 'cue_next_me1', [fb('next_me1_unavailable')]),
+		go_me2: btn('Maestro', 'GO M/E 2', 'GO\\nM/E 2', 'cue_next_me2', [fb('next_me2_unavailable')]),
 
 		break_all: btn('Breakaway', 'Breakaway ALL', 'BRK\\nALL', 'break_all', [
 			fb('break_all_active'),

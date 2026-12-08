@@ -17,6 +17,8 @@ module.exports = {
 		Sync: '/hotpunch/sync',
 		CueNext: '/hotpunch/cue/next',
 		CuePrev: '/hotpunch/cue/prev',
+		CueNextMe1: '/hotpunch/cue/next/me1',
+		CueNextMe2: '/hotpunch/cue/next/me2',
 		Follow: '/hotpunch/follow',
 	},
 	OUT: {
@@ -32,6 +34,9 @@ module.exports = {
 		StateAvailBreakAll: '/hotpunch/state/avail/break_all',
 		StateAvailBreakMe1: '/hotpunch/state/avail/break_me1',
 		StateAvailBreakMe2: '/hotpunch/state/avail/break_me2',
+		StateAvailNext: '/hotpunch/state/avail/next',
+		StateAvailNextMe1: '/hotpunch/state/avail/next_me1',
+		StateAvailNextMe2: '/hotpunch/state/avail/next_me2',
 		StateHeartbeat: '/hotpunch/state/heartbeat',
 		StateProto: '/hotpunch/state/proto',
 	},

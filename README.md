@@ -25,7 +25,8 @@ machine's feedback IP + port explicitly.
 
 Transport (play / stop / toggle), **GO LIVE** (arm-to-confirm: first press arms,
 second confirms), END LIVE, breakaway ALL / M/E 1 / M/E 2, sync (TC lock),
-next / previous cue, follow-playhead.
+next / previous cue, follow-playhead, and **GO M/E 1** / **GO M/E 2** for the
+two-column Maestro (HotPunch protocol level 3; ignored by older HotPunch).
 
 Breakaway (ALL, M/E 1, M/E 2), Sync and Follow have a **Mode** option: Toggle (default), On, Off. On/Off set the state and are safe to press twice.
 
@@ -34,7 +35,9 @@ Breakaway (ALL, M/E 1, M/E 2), Sync and Follow have a **Mode** option: Toggle (d
 `armed` (amber until the second GO LIVE press), on-air/LIVE (red), standby (amber), in-break (red),
 breakaway active per bus, breakaway **unavailable** (dims a button when that
 breakaway isn't actionable — HotPunch is the source of truth: Live/Break, and
-M/E 2 only when dual M/E is on), sync locked, playing, follow.
+M/E 2 only when dual M/E is on), sync locked, playing, follow, and Maestro GO
+/ GO M/E 1 / GO M/E 2 **unavailable** (dims a button when that GO has no shot
+to take; the lane GOs only in the two-column Maestro).
 
 ## Variables
 
@@ -86,6 +89,8 @@ Commands (Companion -> HotPunch, command port):
 | `/hotpunch/sync` | `value` (int, optional) | Timecode lock. Same argument rules as /hotpunch/break/all. |
 | `/hotpunch/cue/next` | - | Next cue. In Maestro mode this is the GO; otherwise it moves the playhead and is refused while Live. |
 | `/hotpunch/cue/prev` | - | Previous cue. Refused while Live, except in Maestro mode. |
+| `/hotpunch/cue/next/me1` | - | Maestro with two columns (dual M/E, shots on M/E 2): GO M/E 1, the next M/E 1 shot (or the one armed in the M/E 1 column). Ignored otherwise. |
+| `/hotpunch/cue/next/me2` | - | Maestro with two columns: GO M/E 2, as /hotpunch/cue/next/me1 for M/E 2. |
 | `/hotpunch/follow` | `value` (int, optional) | Follow playhead. Same argument rules as /hotpunch/break/all. |
 
 Feedback (HotPunch -> feedback port), on every change and with the heartbeat (about every 2 s):
@@ -104,8 +109,11 @@ Feedback (HotPunch -> feedback port), on every change and with the heartbeat (ab
 | `/hotpunch/state/avail/break_all` | int | `0`, `1` | 1 when the global Break toggle is available (enter from Live, exit from Break). |
 | `/hotpunch/state/avail/break_me1` | int | `0`, `1` | 1 when M/E 1 can go to Break (Live or Break). |
 | `/hotpunch/state/avail/break_me2` | int | `0`, `1` | 1 when M/E 2 can go to Break (Live or Break, dual M/E on). |
+| `/hotpunch/state/avail/next` | int | `0`, `1` | 1 when a Maestro GO (/hotpunch/cue/next) has a shot to take; 0 at the end of the rundown or outside Maestro. |
+| `/hotpunch/state/avail/next_me1` | int | `0`, `1` | 1 when GO M/E 1 (/hotpunch/cue/next/me1) has a shot to take: two-column Maestro only. |
+| `/hotpunch/state/avail/next_me2` | int | `0`, `1` | 1 when GO M/E 2 (/hotpunch/cue/next/me2) has a shot to take: two-column Maestro only. |
 | `/hotpunch/state/heartbeat` | int | counter | Counter that grows with every heartbeat, about every 2 s. |
-| `/hotpunch/state/proto` | int | `2` | OSC protocol level of this HotPunch; absent means level 1. |
+| `/hotpunch/state/proto` | int | `3` | OSC protocol level of this HotPunch; absent means level 1. |
 <!-- END GENERATED osc-readme -->
 
 ## Status
@@ -146,6 +154,7 @@ edit them here, change the source in HotPunch and regenerate.
 | 1.0.x | everything works (toggles only) | everything works (toggles only); unsubscribe by IP alone stops every instance on that IP |
 | 1.1.0 | On / Off rely on the live feedback (see below); unsubscribe is ignored, the subscription expires after ~10 s | On / Off set the state; unsubscribe removes only this instance |
 | 1.2.0 | same as 1.1.0 | On / Off are always sent when HotPunch announces protocol level 2 (`/hotpunch/state/proto`, HotPunch with F5e); older HotPunch keeps the guard |
+| next | same as 1.1.0; GO M/E 1 / GO M/E 2 do nothing and their buttons stay dimmed | GO M/E 1 / GO M/E 2 need protocol level 3 (HotPunch with the two-column Maestro) |
 
 HotPunch 0.5.0 and earlier ignore the On / Off argument and always toggle. To
 keep On / Off correct, the module (without a protocol level 2 announcement from HotPunch) does not send them when the feedback is alive

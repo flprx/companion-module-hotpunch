@@ -17,6 +17,9 @@ const BOOL_FIELDS = {
 	[OUT.StateAvailBreakAll]: 'avail_break_all',
 	[OUT.StateAvailBreakMe1]: 'avail_break_me1',
 	[OUT.StateAvailBreakMe2]: 'avail_break_me2',
+	[OUT.StateAvailNext]: 'avail_next',
+	[OUT.StateAvailNextMe1]: 'avail_next_me1',
+	[OUT.StateAvailNextMe2]: 'avail_next_me2',
 }
 
 function createState() {
